@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بذكاء | صانع البرومبت</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;background:#0d1b2a;color:#f2ead3;line-height:1.7}
+main{max-width:640px;margin:auto;padding:18px}h1{color:#d4af37;font-size:1.5rem;margin:.2em 0}p.s{color:#b9c2cc;margin-top:0}
+label{display:block;margin:12px 0 4px;font-weight:700}select,input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #31465e;background:#13293d;color:#f2ead3;font:inherit}
+button{margin-top:14px;padding:12px 18px;border:0;border-radius:8px;background:#d4af37;color:#0d1b2a;font:inherit;font-weight:700;cursor:pointer}
+button.g{background:#31465e;color:#f2ead3;margin-inline-start:8px}
+#out{direction:ltr;text-align:left;white-space:pre-wrap;background:#13293d;border:1px dashed #d4af37;border-radius:8px;padding:12px;margin-top:14px;min-height:80px}
+small{color:#b9c2cc;display:block;margin-top:14px}
+</style></head><body><main>
+<h1>صانع البرومبت</h1>
+<p class="s">اكتب فكرتك بالعربي، اختر الخيارات، وخذ برومبت جاهز لأدوات الصور والفيديو. مجاني، ويعمل على جوالك بدون إنترنت بعد فتح الصفحة، ولا يحفظ أي شيء.</p>
+<label for="kind">النوع</label>
+<select id="kind"><option value="image">صورة</option><option value="video">فيديو قصير</option></select>
+<label for="subj">الفكرة (اكتبها بالإنجليزي للنتيجة الأفضل، أو بالعربي)</label>
+<textarea id="subj" rows="2" placeholder="مثال: a camel walking in a neon city at night"></textarea>
+<label for="style">الأسلوب</label>
+<select id="style"><option value="photorealistic, 35mm photo, natural skin and textures">واقعي</option><option value="cinematic film still, shallow depth of field, anamorphic">سينمائي</option><option value="3D animated family-film style, soft lighting, rounded characters">كرتون ثلاثي الأبعاد</option><option value="flat vector illustration, bold shapes, clean lines">رسم مسطح</option><option value="watercolor painting, soft paper texture">ألوان مائية</option></select>
+<label for="light">الإضاءة</label>
+<select id="light"><option value="golden hour light">غروب ذهبي</option><option value="soft studio light">استوديو ناعم</option><option value="moody neon light at night">نيون ليلي</option><option value="bright daylight">نهار ساطع</option></select>
+<label for="mood">الإحساس</label>
+<select id="mood"><option value="calm and warm">هادئ ودافئ</option><option value="epic and dramatic">ملحمي</option><option value="fun and playful">مرح</option><option value="mysterious">غامض</option></select>
+<label for="ar">النسبة</label>
+<select id="ar"><option value="9:16 vertical">9:16 طولي (شورتس)</option><option value="16:9 horizontal">16:9 عرضي</option><option value="1:1 square">1:1 مربع</option></select>
+<label for="cam">حركة الكاميرا (للفيديو)</label>
+<select id="cam"><option value="slow push-in">اقتراب بطيء</option><option value="slow pan left to right">تحريك جانبي</option><option value="static camera">ثابتة</option><option value="gentle handheld">محمولة خفيفة</option></select>
+<button id="go">اصنع البرومبت</button><button id="cp" class="g">نسخ</button>
+<div id="out" aria-live="polite"></div>
+<small>تنبيه: تأكد من شروط الاستخدام التجاري للأداة التي تستخدمها قبل أي استفادة مالية. أداة تعليمية من قناة «بذكاء».</small>
+<script>
+var $=function(i){return document.getElementById(i)};
+function build(){var s=$("subj").value.trim()||"your idea here",v=$("kind").value==="video";
+var p=[s,$("style").value,$("light").value,$("mood").value+" mood"];
+if(v)p.push("camera: "+$("cam").value,"smooth natural motion","5 seconds");
+p.push("aspect ratio "+$("ar").value,"high detail, no text, no watermark");
+$("out").textContent=p.join(", ")}
+$("go").onclick=build;
+$("cp").onclick=function(){build();var t=$("out").textContent;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){$("cp").textContent="تم النسخ"})}
+else{var r=document.createRange();r.selectNode($("out"));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand("copy");$("cp").textContent="تم النسخ"}};
+</script></main></body></html>
